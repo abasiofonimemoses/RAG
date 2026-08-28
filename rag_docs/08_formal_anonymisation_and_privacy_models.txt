@@ -1,0 +1,427 @@
+1.1 Formal anonymisation and privacy models
+Anonymisation consists of applying de-identification techniques to reduce the risk of re-identifying individuals in a dataset. A formal privacy measurement model applied to anonymisation enables assessing this risk and, in some cases, providing mathematical guarantees. Such a model considers the use-case context and are based on parameters derived from empirical analysis, including risks associated with re-identification through isolation, linkage, or inference. Three models are well known in scientific literature and ISO 20889:2018: K-anonymity, L-diversity, and T-closeness.
+1.1.1 K-anonymity model
+K-anonymity consists of grouping information in such a way that each identifier (person) cannot be distinguished from others in a group of at least K-1 individuals [3] [4]. This reduces the risk of identifying a specific person (the probability is limited to 1/K). However, this model is insufficient to prevent certain deductions or inference attempts from the remaining data.
+Context of use
+K-anonymity is particularly applicable in cases where:
+* The data contains quasi-identifiers (e.g., age, zip code, gender) that, when combined, can identify an individual.
+
+* The goal is to preserve the data structure for simple statistical analyses (e.g., averages, frequencies) without disclosing individual information.
+* Organisations want a simple, interpretable mechanism to ensure that no individual is identified in the dataset: each record must be indistinguishable from at least K individuals
+K-anonymity is suitable for tabular datasets where variables can be grouped or generalised to form equivalence classes, while maintaining minimal utility for descriptive analyses.
+In practice, to apply the K-anonymity method, it is essential to:
+1. Identify quasi-identifiers: Quasi-identifiers are variables that, when combined, can lead to the re-identification of individuals.
+2. Define the K threshold: Specify the minimum value of K (size of equivalence classes) at which anonymisation is considered satisfactory.
+3. Specify the transformation for each variable: each quasi-identifier must be processed using an appropriate technique, such as:
+a. Generalisation (e.g., grouping ages into ranges)
+b. Masking (e.g., replacing part of the postal code with asterisks)
+c. Deletion (e.g., removing gender if not necessary)
+Techniques such as generalisation (e.g. grouping ages into ranges) or masking (e.g. replacing part of a postal code with asterisks) are applied iteratively to increase the granularity of values when the k- anonymity condition is not met.
+The main challenge of this technique is identifying the optimal K parameter that best suits the analysis requirements. A very high K value can significantly alter the data, reducing its usefulness for data analysis in the SPE. In this context, it is recommended to use a K value as recommended in the literature, and to supplement the appropriate measures plan with measures of the utility of the datasets after transformation to ensure the data remain useful.
+Parameters
+
+
+Concept: Technique name
+Definition: K-anonymity
+Concept: VARIABLE_LIST_IDENT
+Definition: List of variables constituting direct identifiers.
+Concept: VARIABLE_LIST_QUASI_IDENT
+Definition: List of variables constituting quasi-identifiers.
+Concept: THRESHOLD_K
+Definition: Threshold corresponding to the value of k in the k-anonymity model below which the solution is not acceptable. Best practice recommends k greater than or equal to 5 for basic protection and k between 10 and 20 for stronger protection in large datasets.
+Concept: VARIABLE_QUASI_IDENT
+Definition: Variable (quasi-identifier) on which the anonymisation technique is applied.
+Concept: TRANSFORMATION
+Definition: Technique applied to the quasi-identifier to achieve k-anonymity.
+
+Example
+Table 8 shows an example of a dataset containing direct identifiers (e.g., PatientID, Name, Email), quasi-identifiers (e.g., Age, Postal Code, Gender), and a sensitive variable (Disease).
+Table 8 Example of source data to be protected
+
+
+Concept: Record
+PatientID: P001, Name: A M, Email: a.m@example.com, Age: 26, Zip: 12345, Gender: F, Illness: Flu
+PatientID: P002, Name: B L, Email: b.l@example.com, Age: 27, Zip: 12346, Gender: M, Illness: Cancer
+PatientID: P003, Name: C B, Email: c.b@example.com, Age: 33, Zip: 12347, Gender: F, Illness: Diabetes
+PatientID: P004, Name: D P, Email: d.p@example.com, Age: 35, Zip: 12345, Gender: M, Illness: Asthma
+PatientID: P005, Name: E D, Email: e.d@example.com, Age: 38, Zip: 12346, Gender: F, Illness: Flu
+PatientID: P006, Name: F R, Email: f.r@example.com, Age: 39, Zip: 12347, Gender: M, Illness: Diabetes
+PatientID: P007, Name: G M, Email: g.m@example.com, Age: 42, Zip: 45610, Gender: F, Illness: Flu
+PatientID: P008, Name: H L, Email: h.l@example.com, Age: 44, Zip: 45611, Gender: M, Illness: Asthma
+PatientID: P009, Name: I L, Email: i.l@example.com, Age: 45, Zip: 45612, Gender: F, Illness: Cancer
+PatientID: P010, Name: J M, Email: j.m@example.com, Age: 48, Zip: 45610, Gender: M, Illness: Diabetes
+PatientID: P011, Name: K H, Email: k.h@example.com, Age: 51, Zip: 45611, Gender: M, Illness: Flu
+PatientID: P012, Name: L F, Email: l.f@example.com, Age: 58, Zip: 45612, Gender: F, Illness: Cancer
+PatientID: P013, Name: M G, Email: m.g@example.com, Age: 61, Zip: 78920, Gender: F, Illness: Flu
+PatientID: P014, Name: N R, Email: n.r@example.com, Age: 63, Zip: 78921, Gender: M, Illness: Cancer
+PatientID: P015, Name: O C, Email: o.c@example.com, Age: 66, Zip: 78922, Gender: F, Illness: Asthma
+PatientID: P016, Name: P, Email: p.s@example.com, Age: 68, Zip: 78920, Gender: M, Illness: Diabetes
+PatientID: P017, Name: Q R, Email: q.r@example.com, Age: 70, Zip: 78921, Gender: M, Illness: Flu
+PatientID: P018, Name: S C, Email: s.c@example.com, Age: 72, Zip: 78922, Gender: F, Illness: Asthma
+
+
+Table 9 classifies the columns of Table 8 into direct identifiers, quasi-identifiers, and sensitive variables useful for K-anonymity.
+Table 9 Example of direct identifier, quasi-identifier, sensitive variable.
+
+Concept: Direct identifier
+Columns: PatientID, Name, Email
+Definition: Allows a person to be identified on their own, such as name or email
+Processing: Deletion; direct identifiers are deleted by default
+Concept: Quasi-identifier
+Columns: Age, Postal code, Gender
+Definition: Can re-identify an individual when combined with other variables, such as age and postal code
+Processing: Generalisation, masking, or deletion
+Concept: Sensitive variable
+Columns: Disease
+Definition: Information whose disclosure creates a risk, such as health data
+Processing: Retained for analysis; not directly handled by k-anonymity but controlled using L-diversity or T-closeness
+
+
+Based on the example atTable 8 8, an instantiation of the parameters to be provided to specify the k- anonymity operation is shown in 10:
+10 : Example of k-anonymity usage.
+
+Concept: Technique
+Name of the technique: K-anonymity
+Concept: VARIABLE_LIST_IDENT
+Description: PatientID, Last Name and First Name, Email
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: Age, Postal code, Gender
+Concept: THRESHOLD_K
+Value: 5
+Concept: Transformation 1
+VARIABLE: Zip code
+TRANSFORMATION: Generalisation of postal codes
+ROUNDING_UNIT: 2 then 1
+Concept: Transformation 2
+VARIABLE: AGE
+TRANSFORMATION: Grouping into intervals
+METHOD: FIXED_SIZE = 10
+Concept: Transformation 3
+VARIABLE: Gender
+TRANSFORMATION: MASKING
+SUBSTITUTION_RULE: Replace with an *
+
+
+
+Table 11 shows the transformation of quasi-identifiers (age groups, masking of postal codes, removal of gender) to create equivalence classes (groups) containing at least K individuals (here K=5). This approach reduces the risk of re-identification by "dropping" each individual into a sufficiently large group.
+Table 11 Example of the result of applying K-anonymity.
+
+Concept: Age group 25–39
+Columns: Postal code masked 123**, Gender , Disease
+Definition: Records grouped with age range 25–39, masked postal code 123*, and fully masked gender
+Processing: Includes diseases Flu, Cancer, Diabetes, Asthma
+Concept: Age group 40–59
+Columns: Postal code masked 456**, Gender , Disease
+Definition: Records grouped with age range 40–59, masked postal code 456*, and fully masked gender
+Processing: Includes diseases Flu, Asthma, Cancer, Diabetes
+Concept: Age group 60–74
+Columns: Postal code masked 789**, Gender , Disease
+Definition: Records grouped with age range 60–74, masked postal code 789*, and fully masked gender
+Processing: Includes diseases Flu, Cancer, Asthma, Diabetes
+
+1.1.2 L-Diversity model
+L-diversity is an improvement on the K-anonymity method, designed for datasets with low variability in sensitive variables [5] [6]. It aims to prevent overly easy inferences by ensuring that each group (equivalence class) contains at least L different values for the sensitive variable (e.g., disease). In practice, this means that even if two people share the same quasi-identifiers (age, zip code), inferring their sensitive information remains difficult because multiple plausible sensitive values exist within the group.
+Context of use
+L-diversity is used to strengthen the protection offered by K-anonymity in tabular datasets. It is used when:
+* The data contains sensitive variables (e.g., disease, income, opinion), and we want to avoid inference attacks.
+* Each equivalence group formed by K-anonymity must have sufficient diversity in sensitive values so that an attacker cannot deduce the exact information about an individual, even if they know the individual's group.
+* The goal is to limit the risks associated with homogeneous distributions (e.g., a group where all individuals have the same disease), which make K-anonymity insufficient.
+L-diversity is suitable for tabular datasets with sensitive variables, ensuring that within each anonymised group, there are at least L distinct values for these variables, thereby reducing the risk of inference.
+To implement L-diversity, it is recommended to:
+* Identify quasi-identifiers: Quasi-identifiers are variables that, when combined, can lead to re- identification (e.g., age, zip code, gender).
+* Identify sensitive variables: Determine which columns contain sensitive information (e.g., illness) and measure their variability within each class.
+* Set the K-anonymity threshold of K before L (optional): In practice, L-diversity is typically applied in combination with K-anonymity. The dataset is first transformed to satisfy the K- anonymity criterion, ensuring that each class contains at least K records, individuals, and then L-diversity is reinforced by requiring that each of these classes contains at least L distinct values to comply with the minimum diversity L for the sensitive variable.
+* Define the L threshold (optional): Specify the minimum value of L (number of distinct values of the sensitive variable per class) at which anonymisation is considered satisfactory. Applying L-diversity alone increases diversity among sensitive variables but does not guarantee the minimum class size.
+* Specify quasi-identifier transformations (optional): To achieve both the K and L thresholds, each quasi-identifier can be processed using an appropriate technique:
+
+o Generalisation: (e.g., grouping ages into ranges)
+o Masking: (e.g., replacing part of the postal code with asterisks)
+o Deletion: (e.g., removing gender if not necessary)
+Parameters
+Concept: Technique
+Name of technique: L-diversity
+Concept: VARIABLE_LIST_IDENT
+Description: List of variables constituting identifiers
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: List of variables constituting the quasi-identifier
+Concept: VARIABLE_LIST_SENSITIVE
+Description: List of sensitive variables to be considered
+Concept: THRESHOLD_K
+Description: The threshold corresponding to k in the k-anonymity model below which the solution is not acceptable. In best practices, k ≥ 5 for basic protection and k = 10 to 20 for better protection in large datasets
+Concept: THRESHOLD_L
+Description: The threshold corresponding to L in the L-diversity model below which the solution is not acceptable. L ≥ 2 or 3 for minimum diversity and L = 5 or more for sensitive variables
+Concept: Transformation 1
+VARIABLE QUASI_IDENT: Variable (quasi-identifier) on which the technique can be used
+TRANSFORMATION: Technique to be used
+Concept: Transformation 2
+VARIABLE: Variable (quasi-identifier) on which the technique can be used
+TRANSFORMATION: Technique to be used
+
+Example
+In the context of the sensitive dataset in the previous section, the L-diversity technique can be used as follows:
+Table12 : Example of L-diversity operation
+
+Concept: Technique
+Name of technique: L-diversity
+Concept: VARIABLE_LIST_IDENT
+Description: PatientID, Last Name and First Name, Email
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: Age, Postal code, Gender
+Concept: SENSITIVE_VARIABLE_LIST
+Description: Illness
+Concept: THRESHOLD_K
+Value: 5
+Concept: THRESHOLD_L
+Value: 3
+Concept: Transformation 1
+VARIABLE: Postal code
+TRANSFORMATION: Masking
+Concept: Transformation 2
+VARIABLE: AGE
+TRANSFORMATION: Group ages into ranges
+Concept: Transformation 3
+VARIABLE: Gender
+TRANSFORM: Deletion. Remove gender if not necessary
+
+Table13 shows the transformation of quasi-identifiers based on the sensitive variable. To do this, each group must contain several different values for the sensitive variable, making any deterministic inference impossible. L-diversity counts the number of distinct categories of the sensitive variable in each class. In our case, all classes have L = 4 distinct values for the "Disease" variable, while the threshold is set to L = 3, ensuring compliance. The difference between the exampleTable 11 andTable13 lies in the age groups. The age groups have been adjusted to comply with the L = 3 threshold.
+Table13 : Example of L-diversity with L=3.
+
+
+Concept: Age group 20–59
+Columns: Postal code 123**, Gender , Illness
+Definition: Records grouped with age range 20–59 and masked postal code 123*
+Processing: Includes illnesses Flu, Cancer, Diabetes, Asthma
+Concept: Age group 20–59
+Columns: Postal code 456**, Gender , Illness
+Definition: Records grouped with age range 20–59 and masked postal code 456*
+Processing: Includes illnesses Flu, Asthma, Cancer, Diabetes
+Concept: Age group 60–79
+Columns: Postal code 789**, Gender , Illness
+Definition: Records grouped with age range 60–79 and masked postal code 789*
+Processing: Includes illnesses Flu, Cancer, Asthma, Diabetes
+
+
+1.1.3 T-Closeness model
+T-closeness is an advanced technique that improves L-diversity for datasets where sensitive variables are weakly diversified or unevenly distributed. Its objective is to limit the risks of statistical inference: each group must have a distribution of sensitive values close to the one observed in the overall dataset
+[7] . This proximity is measured by a distance and must not exceed a threshold T. In practice, this ensures that the anonymised data remains representative of the original dataset, while protecting privacy. However, this method may reduce data utility by removing certain correlations between quasi-identifiers and sensitive variables.
+Context of use
+T-closeness is used to reinforce the protection offered by K-anonymity and L-diversity in tabular datasets. It is used when:
+* The dataset contains sensitive variables (e.g., disease, income), and there is a need to protect against inference attacks based on the distribution of sensitive values.
+* Each equivalence group formed by K-anonymity must have a distribution of sensitive variables that is close to the overall dataset distribution, so that an attacker cannot deduce information with high probability.
+* There is a risk of homogeneous or biased equivalence classes, which make K-anonymity and L-diversity insufficient.
+T-closeness applies to tabular datasets containing sensitive variables. It ensures that the distribution of sensitive values in each group (formed by K-anonymity) remains close to the overall distribution, within a maximum distance threshold T, which limits the risks of statistical inference.
+To implement T-closeness, it is recommended to:
+* Identify quasi-identifiers: Quasi-identifiers are variables that, when combined, can lead to re- identification (e.g., age, zip code, gender).
+
+* Identify sensitive variables: Determine which columns contain sensitive information (e.g., illness) and calculate their overall distribution.
+* Set the K-anonymity threshold K before T (optional): In practice, T-closeness is often applied in combination with K-anonymity. The dataset is first transformed to ensure that each class contains at least K individuals (K-anonymity criterion), and then the distribution of sensitive variables within each class is required to be close to the overall distribution.
+* Set the K-anonymity threshold K and L-diversity threshold L before T (optional): In practice, T- closeness is often applied in addition to K-anonymity and L-diversity. We start by ensuring that each class contains at least K individuals (K-anonymity criterion), then that these classes respect the minimum diversity L for the sensitive variable, before imposing distribution closeness (T-closeness criterion).
+* Define the T threshold: Specify the maximum distance between the distribution of sensitive variables in a class and the overall distribution. The lower the T is, the stronger the protection against inference.
+* Specify the transformations of quasi-identifiers (optional): To achieve both the K and T thresholds, each quasi-identifier can be processed using an appropriate technique:
+o Generalisation: (e.g., grouping ages into ranges)
+o Masking: (e.g., replacing part of the postal code with asterisks)
+o Deletion: (e.g., removing gender if not necessary)
+Parameters
+
+Concept: Technique
+Name of technique: T-closeness
+Concept: VARIABLE_LIST_IDENT
+Description: List of variables constituting identifiers
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: List of variables constituting the quasi-identifier
+Concept: VARIABLE_LIST_SENSITIVE
+Description: List of sensitive variables to be considered
+Concept: THRESHOLD_K
+Description: The threshold corresponding to k in the k-anonymity model below which the solution is not acceptable. In best practices, K ≥ 5 for basic protection. K = 10 to 20 for better protection in large data sets
+Concept: THRESHOLD_L
+Description: The threshold corresponding to L in the L-diversity model below which the solution is not acceptable. L ≥ 2 or 3 for minimum diversity. L = 5 or more for sensitive variables
+Concept: THRESHOLD_T
+Description: The threshold corresponding to T in the T-closeness model above which the solution is not acceptable. t ≤ 0.2 for moderate confidentiality. t ≤ 0.05–0.1 for high confidentiality in sensitive datasets
+Concept: Transformation 1
+VARIABLE: Variable (quasi-identifier) on which the technique can be used
+TRANSFORMATION: Technique to be used
+Concept: Transformation 2
+VARIABLE: Variable (quasi-identifier) on which the technique can be used
+TRANSFORMATION: Technique to be used
+
+Example
+
+
+Table 14 : Example of using T-closeness
+
+Concept: Technique
+Name of technique: T-closeness
+Concept: VARIABLE_LIST_IDENT
+Description: PatientID, Last Name and First Name, Email
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: Age, Postal code, Gender
+Concept: THRESHOLD_K
+Value: 5
+Concept: THRESHOLD_T
+Value: 0.05
+Concept: Transformation 1
+VARIABLE: Postal code
+TRANSFORM: Masking
+Concept: Transformation 2
+VARIABLE: AGE
+TRANSFORMATION: Group ages into ranges
+Concept: Transformation 3
+VARIABLE: Gender
+TRANSFORM: Delete. Remove gender if not necessary
+
+
+Table 15 illustrates the transformation of quasi-identifiers based on the sensitive variable. To do this, each group must have a distribution of sensitive values that closely matches the overall distribution,
+
+thereby greatly reducing the risk of inference. T-closeness measures the distance between these distributions and requires it to be less than the fixed T threshold. In our case, all classes meet T ≤ 0.05, which ensures compliance.
+
+
+Table 15 : Example of T-closeness with T=0.05.
+
+
+Concept: Age group 20–59
+Columns: Zip code masked 123**, Gender, Illness
+Definition: Records grouped with age range 20–59 and masked zip code 123**
+Processing: Includes Flu, Cancer, Diabetes, Asthma
+Concept: Age group 20–59
+Columns: Zip code masked 456**, Gender, Illness
+Definition: Records grouped with age range 20–59 and masked zip code 456**
+Processing: Includes Flu, Asthma, Cancer, Diabetes
+Concept: Age group 60–79
+Columns: Zip code masked 789**, Gender, Illness
+Definition: Records grouped with age range 60–79 and masked zip code 789**
+Processing: Includes Flu, Cancer, Asthma, Diabetes
+
+
+1.1.4 ?-likeness
+?-likeness, introduced in [8], is a method that is not part of ISO 20889:2018 but aims to protect the sensitivity of data published after anonymisation (e.g., medical data or survey data). Its goal is to prevent an attacker from becoming too confident about knowing sensitive information about a person after seeing the anonymised data. This is to ensure the robustness of confidentiality; even if the attacker knows the a priori distribution of sensitive variables, they cannot significantly improve their
+
+prediction for each value. If, prior to publication, the probability that a person has a certain characteristic (e.g., a disease) was low, publication should not increase that probability excessively. The ? parameter sets this limit. Thus, even if someone analyses the data, they will not be much more certain than before.
+?-likeness is an alternative to t-closeness; it aims to reduce inference risk by maintaining distributional similarity.
+Context of use
+The ?-likeness technique can be used in the following cases:
+* Publication of pseudonymised data without revealing sensitive information.
+* Application of methods by generalising or altering sensitive values to limit the risk of inference
+in order to achieve a defined level of ?-likeness while preserving data quality.
+* Strengthen control over disclosed sensitive microdata (stricter than t-closeness or l-diversity).
+* Sensitive values are unbalanced, rare, or highly informative.
+* Situations where data protection must be granular, preventing the exposure of a sensitive value from becoming too likely for each individual value, even in subgroups.
+To implement ?-likeness, it is recommended to:
+* Define what you want to protect: Decide what analyses or queries will be performed on the data (e.g., aggregate statistics or predictive modelling).
+* The confidentiality level (?) will be set in the same way as the previous thresholds in the other metrics, after empirical testing. The values of ? are in the range [0.1, 1]. Small values sacrifice utility but offer strong protection, while larger values have the opposite effect.
+Parameters
+
+
+Concept: Technique
+Name of the technique: ?-likeness
+Concept: VARIABLE_LIST_IDENT
+Description: List of variables constituting identifiers
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: List of variables constituting the quasi-identifier
+Concept: VARIABLE_LIST_SENSITIVE
+Description: List of sensitive variables to be considered
+Concept: THRESHOLD_K (Option)
+Description: The threshold corresponding to k in the k-anonymity model below which the solution is not acceptable. In best practices, K ≥ 5 for basic protection. K = from 10 to 20 for better protection in large data sets. K is optional but recommended, as it guarantees k-anonymity for quasi-identifiers in addition to ?-likeness
+Concept: ?
+Description: The threshold corresponding to ? in ?-likeness. Small values (0.1–0.2) sacrifice utility but offer strong protection, while larger values have the opposite effect. The implicit rule for the ? threshold is that for each sensitive value, its probability in a group must not increase by more than the ? threshold relative to its overall probability
+
+
+Example
+
+
+Table 16: Example of using ?-likeness
+
+Concept: Technique
+Name of the technique: ?-likeness
+Concept: VARIABLE_LIST_IDENT
+Description: PatientID, Last Name and First Name, Email
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: Age, Postal code, Gender
+Concept: SENSITIVE_VARIABLE_LIST
+Description: Illness
+Concept: THRESHOLD_K (Option)
+Value: 5
+Concept: ?
+Value: 0.15
+Concept: Transformation 1
+VARIABLE: Postal code
+TRANSFORM: Masking
+Concept: Transformation 2
+VARIABLE: AGE
+TRANSFORMATION: Group ages into ranges
+Concept: Transformation 3
+VARIABLE: Gender
+TRANSFORM: Delete. Remove gender if not necessary
+
+
+
+1.1.5 Differential privacy
+Differential privacy is a mathematical framework that provides formal guarantees for protecting individuals in a dataset. Unlike traditional anonymisation approaches, it does not merely aim to
+
+prevent re-identification; rather, it seeks to reduce the influence of an individual's data on the outcome of analyses. This is achieved by adding calibrated noise to query responses so that the presence or absence of an individual has minimal effect on the results, controlled by a privacy parameter ?. Lower values of ? offer stronger privacy guarantees but reduce the accuracy of the target data, while higher values improve accuracy of target data but decrease privacy. This approach provides robust protection against many attacks, including those that leverage external information. However, striking an appropriate balance between privacy and utility requires advanced techniques and can be computationally expensive [9].
+Context of use
+Differential privacy is particularly useful when queries involve quasi-identifiers or sensitive variables (e.g., age, income, health status) and one wishes to publish statistics or aggregate values without revealing individual information.
+Differential privacy is particularly applicable in situations where:
+* Aggregated statistics must be published (e.g., censuses, public health indicators) without revealing individual information.
+* Data is used for machine learning analysis or research purposes while complying with regulations such as the GDPR.
+* Inter-client collaborations (e.g., healthcare, insurance) require cross-analysis without disclosing raw data.
+* The dataset primarily consists of numerical data (continuous or discrete), which is the most common data type for the differential privacy method. For categorical data, variable encoding is necessary (one-hot2, ordinal encoding3).
+To implement differential privacy, it is recommended to:
+* Define the protection scope: Decide what analyses or queries will be performed on the data (e.g., aggregate statistics or predictive models).
+* Set the privacy parameter (?):
+o Small ? (e.g., 0.1) = strong privacy guarantees but less accurate results due to higher
+noise.
+
+
+o Large ? (e.g., 10) = higher accuracy but weaker privacy guarantees.
+Parameters
+
+Concept: Technique
+Name of the technique: Differential privacy
+Concept: VARIABLE_LIST_IDENT
+Description: List of variables constituting identifiers
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: List of variables constituting the quasi-identifier
+Concept: VARIABLE_LIST_SENSITIVE
+Description: List of sensitive variables to be considered
+Concept: ?
+Description: The threshold corresponding to ? in differential privacy above which the solution is not acceptable. Values between 0.1 and 0.5 provide high confidentiality with greater distortion. Values between 1 and 3 represent common practice. Values greater than 5 provide low privacy but a more accurate dataset
+
+Example
+Table 17 : Example of the use of differential privacy
+
+Concept: Technique
+Name of technique: Differential privacy
+Concept: VARIABLE_LIST_IDENT
+Description: PatientID, Last Name and First Name, Email
+Concept: VARIABLE_LIST_QUASI_IDENT
+Description: Age, Postal code, Occupation
+Concept: SENSITIVE_VARIABLE_LIST
+Description: Medical diagnosis, Annual income
+Concept: ?
+Value: 1
+
+
+
+1.1.6 Synthetic data
+Synthetic data refers to artificially generated data that aims to preserve the statistical properties and relationships of the original dataset without containing any actual individual data.
+Avatarisation
+The principle of the avatarisation method is similar to that of complete anonymisation techniques, but it is based on the creation of synthetic records from real data. Avatarisation uses proximity-based
+
+methods such as k-nearest neighbours (a machine learning method) to preserve the data structure while diluting individual information. This process generates avatars for each record: artificial individuals that reproduce the statistical characteristics of the original data without containing any personal information.
+Context of use
+Avatarised data is particularly useful in situations where:
+* Training AI models without the risk of re-identification.
+* Aggregate statistics must be published (e.g., censuses, public health indicators) without revealing individual information.
+Data is used for machine learning (AI models) or research while complying with regulations such as the GDPR.
+In the context of generating synthetic data through avatarisation, certain approaches rely on mechanisms that adjust the level of information masking while applying targeted transformations to the most exposed areas of data. It is therefore important for the requester to define clear utility criteria for the data: the hidden rate and local cloaking.
+The objective is to ensure robust confidentiality without compromising the overall quality of the data, maintaining its relevance for analytical and predictive purposes.
+Parameters
+
+
+Concept: Technique
+Name of the technique: Avatarisation
+Concept: K
+Description: Represents the number of closest neighbours used to ensure confidentiality during the avatarisation process
+Concept: Seed (optional)
+Description: A random integer used to initialize the random number generator in the avatarisation algorithm. By setting a value for seed, the same result is obtained for the same data set and the same parameters
+

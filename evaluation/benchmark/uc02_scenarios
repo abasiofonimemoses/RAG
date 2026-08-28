@@ -1,0 +1,58 @@
+[
+  {
+    "scenario_id": "S1",
+    "scenario_name": "Missing field detection",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  },
+  {
+    "scenario_id": "S2",
+    "scenario_name": "Vague wording detection",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  },
+  {
+    "scenario_id": "S3",
+    "scenario_name": "Pseudonymisation vs anonymisation",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  },
+  {
+    "scenario_id": "S4",
+    "scenario_name": "Risk classification",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  },
+  {
+    "scenario_id": "S5",
+    "scenario_name": "Re-identification risk in small dataset",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  },
+  {
+    "scenario_id": "S6",
+    "scenario_name": "Clinical data sensitivity",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  },
+  {
+    "scenario_id": "S7",
+    "scenario_name": "Inconsistency detection",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  },
+  {
+    "scenario_id": "S8",
+    "scenario_name": "Complete submission not over-criticised",
+    "applicant_description": "",
+    "variable_inventory": "",
+    "metadata": ""
+  }
+]

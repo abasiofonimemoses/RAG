@@ -1,0 +1,329 @@
+{
+  "template_name": "Dataset Description Template",
+  "template_purpose": "Supports applicants in describing external data to be entered into the Secure Processing Environment (SPE).",
+  "sheets": [
+  
+    {
+      "sheet_name": "External Data 01",
+      "sheet_purpose": "Describes datasets held by the applicant that will be brought into the Secure Processing Environment (SPE) and potentially combined with public sector data.",
+      "sections": [
+    {
+      "section": "Description of the use of external data",
+      "field_type": "single_text",
+      "description": "Provides an overview of how the external dataset will be used in the project.",
+      "guidance": {
+        "question": "How will the external data be used in your project?",
+        "hint": "Explain why you are bringing this data, how it complements public sector data, and what role it plays in your analysis.",
+        "example": "The external dataset will be combined with public sector data to enrich the analysis and enable cross-source comparison.",
+        "assistant_goal": "Help the applicant clearly explain the role of external data in the project."
+      }
+    },
+    {
+      "section": "Conditions of data availability",
+      "field_type": "multi_text",
+      "description": "Specifies whether specific conditions apply to the external data and how they are respected.",
+      "character_limit": 3500,
+      "guidance": {
+        "assistant_goal": "Ensure the applicant explains both conditions and compliance.",
+        "questions": [
+          "Are there any legal, contractual, or organisational conditions for using this external data?",
+          "How will these conditions be respected within the SPE and during export?"
+        ],
+        "hint": "Conditions may come from data ownership, licensing, consent, contracts, or internal governance.",
+        "example": "The dataset is subject to internal governance rules and will only be used within the SPE under controlled conditions."
+      }
+    },
+    {
+      "section": "Pseudonymisation measures at the source",
+      "field_type": "single_text",
+      "description": "Describes whether pseudonymisation is applied before the data is introduced into the SPE.",
+      "character_limit": 3500,
+      "guidance": {
+        "question": "Is the data pseudonymised before entering the SPE?",
+        "hint": "If yes, describe how identifiers are transformed or removed. If no, explain why.",
+        "example": "Direct identifiers are replaced with pseudonyms before transfer into the SPE.",
+        "assistant_goal": "Help the applicant describe privacy protection measures applied before ingestion."
+      }
+    },
+    {
+      "section": "Geographical scope of the data",
+      "field_type": "single_text",
+      "description": "Specifies where the external data originates or applies.",
+      "character_limit": 3500,
+      "guidance": {
+        "question": "What is the geographical scope of this external dataset?",
+        "hint": "Indicate the origin or coverage area of the data.",
+        "example": "The dataset covers survey responses collected across the European Union.",
+        "assistant_goal": "Generate a clear geographical scope description."
+      }
+    },
+    {
+      "section": "Temporal scope of the data",
+      "field_type": "single_text",
+      "description": "Specifies the time period covered by the external data.",
+      "character_limit": 3500,
+      "guidance": {
+        "question": "What time period does the external dataset cover?",
+        "hint": "Provide the date range or frequency.",
+        "example": "The dataset covers the period from 2019 to 2023.",
+        "assistant_goal": "Generate a clear temporal scope description."
+      }
+    },
+    {
+      "section": "Categories of data subjects concerned by the dataset",
+      "field_type": "multi_entry_table",
+      "description": "Describes categories of individuals represented in the external dataset.",
+      "guidance": {
+        "assistant_goal": "Identify who is represented in the external dataset and how they are used.",
+        "opening_question": "Which individuals are represented in this external dataset?",
+        "hint": "These are people whose data is contained in the dataset."
+      },
+      "fields": [
+        {
+          "field_name": "Name of category",
+          "guidance": {
+            "question": "What is the category of data subjects?",
+            "example": "Survey respondents."
+          }
+        },
+        {
+          "field_name": "Description",
+          "guidance": {
+            "question": "Who are these individuals?",
+            "example": "Individuals who participated in the research survey."
+          }
+        },
+        {
+          "field_name": "Vulnerable data subjects?",
+          "guidance": {
+            "question": "Does this include vulnerable individuals?",
+            "example": "No."
+          }
+        },
+        {
+          "field_name": "Usage in SPE",
+          "guidance": {
+            "question": "Will this data be used in the SPE?",
+            "example": "Yes, for statistical comparison."
+          }
+        },
+        {
+          "field_name": "Reduction of scope",
+          "guidance": {
+            "question": "What minimisation steps are applied?",
+            "example": "Only relevant variables are retained."
+          }
+        }
+      ]
+    },
+    {
+      "section": "Categories of data covered by the dataset",
+      "field_type": "multi_entry_table",
+      "description": "Describes the types of data in the external dataset and associated risks.",
+      "guidance": {
+        "assistant_goal": "Help describe data types, risks, and protections.",
+        "opening_question": "What types of data are included in this external dataset?"
+      },
+      "fields": [
+        {
+          "field_name": "Name of category",
+          "guidance": {
+            "example": "Demographic data."
+          }
+        },
+        {
+          "field_name": "Ground for protection",
+          "guidance": {
+            "example": "Personal data."
+          }
+        },
+        {
+          "field_name": "Category of data subjects",
+          "guidance": {
+            "example": "Survey participants."
+          }
+        },
+        {
+          "field_name": "Description of the ground for protection",
+          "guidance": {
+            "example": "Contains identifiable personal attributes."
+          }
+        },
+        {
+          "field_name": "Risk classification",
+          "guidance": {
+            "example": "Medium risk."
+          }
+        },
+        {
+          "field_name": "Description of the risk",
+          "guidance": {
+            "example": "Potential re-identification when combined with other datasets."
+          }
+        },
+        {
+          "field_name": "Usage",
+          "guidance": {
+            "example": "Used for correlation analysis."
+          }
+        }
+      ]
+    },
+    {
+      "section": "Dataset technical description",
+      "field_type": "structured_fields",
+      "description": "Technical description of the external dataset.",
+      "fields": [
+        {
+          "field_name": "Format of the dataset",
+          "guidance": {
+            "example": "CSV."
+          }
+        },
+        {
+          "field_name": "Number of records",
+          "guidance": {
+            "example": "50,000."
+          }
+        },
+        {
+          "field_name": "Total size (MB)",
+          "guidance": {
+            "example": "120 MB."
+          }
+        }
+      ]
+    },
+    {
+      "section": "Data dictionary",
+      "field_type": "multi_entry_table",
+      "description": "Detailed list of variables in the external dataset.",
+      "fields": [
+        {
+          "field_name": "Variable",
+          "guidance": {
+            "example": "respondent_age"
+          }
+        },
+        {
+          "field_name": "Description",
+          "guidance": {
+            "example": "Age of respondent."
+          }
+        },
+        {
+          "field_name": "Format",
+          "guidance": {
+            "example": "Integer."
+          }
+        },
+        {
+          "field_name": "Data category",
+          "guidance": {
+            "example": "Demographic data."
+          }
+        }
+      ]
+    }
+  ]
+}
+    
+  ],
+
+
+
+  "parameters": {
+    
+    "usage_in_spe": [
+      "Yes, without scope reduction",
+      "Yes, with scope reduction",
+      "No"
+    ],
+
+    "yes_no": [
+      "Yes",
+      "No"
+    ],
+
+    "protection_types": [
+      "Personal data",
+      "Protected data",
+      "Personal data and protected data"
+    ],
+
+    "data_state": [
+      "Anonymised",
+      "Pseudonymised"
+    ],
+
+    "frequency_of_provision": [
+      "One-off",
+      "Annual"
+    ],
+
+    "dataset_format": [
+      "CSV",
+      "TSV"
+    ],
+
+    "rare_treatment_methods": [
+      "Deletion",
+      "Aggregation",
+      "Randomisation",
+      "Other"
+    ],
+
+    "risk_types": [
+      "No risk identified",
+      "Direct identifier",
+      "Indirect identifier",
+      "Quasi-identifier",
+      "Aggregation variable",
+      "Rare value",
+      "Unstructured data",
+      "Other risk"
+    ],
+
+    "protection_legal_basis": [
+      "Personal data in the context of the GDPR",
+      "Commercial confidentiality",
+      "Statistical confidentiality",
+      "Third-party intellectual property rights",
+      "Multiple grounds for protection",
+      "Unprotected"
+    ],
+
+    "vulnerable_data_subjects": [
+      "Concerns vulnerable data subjects",
+      "May concern vulnerable data subjects",
+      "Does not concern vulnerable data subjects"
+    ],
+
+    "data_usage_modes": [
+      "Not transmitted to the CGSD",
+      "Only used during pre-processing",
+      "Used in SPE with pre-processing",
+      "Used in SPE without pre-processing"
+    ],
+
+    "pid_protection_methods": [
+      "None",
+      "Cross-referencing with deletion",
+      "Deletion",
+      "Substitution (pseudonymisation)",
+      "Other"
+    ],
+
+    "rare_value_protection_methods": [
+      "None",
+      "Deletion by K-anonymity",
+      "Aggregation",
+      "Randomisation",
+      "Other"
+    ],
+
+    "sensitive_data_protection_methods": [
+      "None"
+    ]
+  }
+}

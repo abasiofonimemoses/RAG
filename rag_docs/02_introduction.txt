@@ -1,0 +1,7 @@
+This document presents a comprehensive analysis of data de-identification techniques and their practical applications in the appropriate measures plan.
+The purpose of this document is to standardize the de-identification operations that are applicable in the Intermediate Processing Environment (IPE) during their preparation before making them available in the Secure Processing Environment (SPE). It thus enables data reusers to specify de-identification operations, as well as usability and confidentiality criteria, in a precise and unambiguous manner.
+The de-identification techniques proposed here are based on ISO/IEC 20889:2018[1] , as well as advanced scientific literature. This document builds upon and refines these techniques in accordance with existing implementations available in the Intermediate Processing Environment.
+Each technique is described in terms of its context of use, concrete examples, and a guide to the parameters to be configured for each one.
+De-identification techniques are also supplemented by standardisation of data confidentiality and utility measures. These measures will make it possible to assess the quality and relevance of the data after one or more transformations. The assessment of these criteria may be shared with applicants, after analysis of the confidentiality of these criteria by the Data Privacy Engineer.
+Finally, the Section 4 provides an overview of the techniques and measures presented, highlighting their complementarity and their contribution to responsible data processing.
+

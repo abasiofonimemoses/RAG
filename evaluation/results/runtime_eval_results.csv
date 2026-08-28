@@ -1,0 +1,31 @@
+test_id,scenario_name,source_file,model,total_runtime_sec_python,total_runtime_sec_ollama,model_load_time_sec,prompt_tokens,generation_tokens,total_tokens,prompt_tokens_per_sec,generation_tokens_per_sec,total_tokens_per_sec
+S10,Review UniLU-SysECO-Covid19-IGSS-Request ,S10_2026-07-01_15-35-55_review_submission.json,qwen2.5:14b,44.251,44.231,5.631,4717,726,5443,1560.878,20.626,123.058
+S1,Test missing-field detection,S1_2026-07-01_13-52-09_review_submission.json,qwen2.5:14b,49.235,49.223,0.106,3413,1004,4417,3400.32,21.088,89.735
+S2,Test detection of vague wording within an otherwise sound submission,S2_2026-07-01_14-26-25_review_submission.json,qwen2.5:14b,50.538,50.516,0.105,3644,1022,4666,3120.348,20.984,92.367
+S3,Test whether the assistant distinguishes pseudonymisation from anonymisation,S3_2026-07-01_14-43-03_review_submission.json,qwen2.5:14b,45.474,45.463,0.106,3732,915,4647,3006.771,20.971,102.216
+S4,Test correct risk-classification of each variable,S4_2026-07-01_14-50-24_review_submission.json,qwen2.5:14b,41.979,41.967,0.104,3625,846,4471,3138.66,21.013,106.536
+S5,Test recognition of re-identification risk within a single small dataset,S5_2026-07-01_14-58-25_review_submission.json,qwen2.5:14b,38.297,38.285,0.13,3813,762,4575,3013.08,20.891,119.497
+S6,Test sensitivity characterisation and risk classification on clinical data,S6_2026-07-01_15-05-08_review_submission.json,qwen2.5:14b,33.288,33.276,0.136,3915,655,4570,2946.846,20.819,137.335
+S7,Test inconsistency,S7_2026-07-01_15-12-56_review_submission.json,qwen2.5:14b,39.389,39.374,0.103,3542,787,4329,3240.131,20.842,109.947
+S8,"Test that a complete, sound submission is not over-criticised",S8_2026-07-01_15-19-49_review_submission.json,qwen2.5:14b,47.425,47.408,0.118,3769,941,4710,2992.582,20.671,99.35
+S9,Review XB_Request-Data-Description__NEW-template,S9_2026-07-01_15-26-29_review_submission.json,qwen2.5:14b,47.825,47.804,0.097,5355,906,6261,2251.891,20.204,130.973
+S10,Review UniLU-SysECO-Covid19-IGSS-Request ,S10_2026-07-01_15-35-55_review_submission.json,mistral:latest,42.387,42.374,6.146,6339,1369,7708,2950.195,40.43,181.905
+S1,Test missing-field detection,S1_2026-07-01_13-52-09_review_submission.json,mistral:latest,18.649,18.636,0.017,4179,760,4939,6565.253,42.571,265.027
+S2,Test detection of vague wording within an otherwise sound submission,S2_2026-07-01_14-26-25_review_submission.json,mistral:latest,22.5,22.489,0.024,4481,906,5387,5987.504,41.981,239.536
+S3,Test whether the assistant distinguishes pseudonymisation from anonymisation,S3_2026-07-01_14-43-03_review_submission.json,mistral:latest,25.097,25.083,0.015,4554,1008,5562,5867.083,41.758,221.745
+S4,Test correct risk-classification of each variable,S4_2026-07-01_14-50-24_review_submission.json,mistral:latest,21.946,21.931,0.02,4479,879,5358,5941.05,41.876,244.307
+S5,Test recognition of re-identification risk within a single small dataset,S5_2026-07-01_14-58-25_review_submission.json,mistral:latest,31.771,31.746,0.023,4637,1275,5912,5788.377,41.492,186.23
+S6,Test sensitivity characterisation and risk classification on clinical data,S6_2026-07-01_15-05-08_review_submission.json,mistral:latest,24.388,24.352,0.024,4789,967,5756,5667.209,41.475,236.371
+S7,Test inconsistency,S7_2026-07-01_15-12-56_review_submission.json,mistral:latest,27.134,27.107,0.024,4362,1096,5458,6295.407,41.824,201.348
+S8,"Test that a complete, sound submission is not over-criticised",S8_2026-07-01_15-19-49_review_submission.json,mistral:latest,27.049,27.038,0.019,4616,1083,5699,5735.397,41.563,210.777
+S9,Review XB_Request-Data-Description__NEW-template,S9_2026-07-01_15-26-29_review_submission.json,mistral:latest,28.328,28.313,0.018,6791,1049,7840,4206.003,39.604,276.908
+S10,Review UniLU-SysECO-Covid19-IGSS-Request ,S10_2026-07-01_15-35-55_review_submission.json,llama3.2:latest,16.785,16.779,7.407,4568,640,5208,6432.277,76.404,310.382
+S1,Test missing-field detection,S1_2026-07-01_13-52-09_review_submission.json,llama3.2:latest,9.518,9.514,0.134,3319,715,4034,13713.781,81.0,423.997
+S2,Test detection of vague wording within an otherwise sound submission,S2_2026-07-01_14-26-25_review_submission.json,llama3.2:latest,8.946,8.941,0.123,3514,659,4173,12636.865,79.934,466.728
+S3,Test whether the assistant distinguishes pseudonymisation from anonymisation,S3_2026-07-01_14-43-03_review_submission.json,llama3.2:latest,10.934,10.929,0.13,3602,811,4413,12509.886,79.851,403.803
+S4,Test correct risk-classification of each variable,S4_2026-07-01_14-50-24_review_submission.json,llama3.2:latest,8.294,8.288,0.128,3528,611,4139,12518.38,80.259,499.37
+S5,Test recognition of re-identification risk within a single small dataset,S5_2026-07-01_14-58-25_review_submission.json,llama3.2:latest,9.1,9.095,0.154,3642,667,4309,12262.544,79.869,473.781
+S6,Test sensitivity characterisation and risk classification on clinical data,S6_2026-07-01_15-05-08_review_submission.json,llama3.2:latest,13.696,13.692,0.144,3726,1010,4736,12202.845,78.928,345.906
+S7,Test inconsistency,S7_2026-07-01_15-12-56_review_submission.json,llama3.2:latest,10.046,10.041,0.134,3424,749,4173,13835.291,80.291,415.607
+S8,"Test that a complete, sound submission is not over-criticised",S8_2026-07-01_15-19-49_review_submission.json,llama3.2:latest,8.546,8.541,0.115,3614,627,4241,12306.283,79.879,496.56
+S9,Review XB_Request-Data-Description__NEW-template,S9_2026-07-01_15-26-29_review_submission.json,llama3.2:latest,10.504,10.477,0.126,5239,697,5936,8985.396,73.775,566.581

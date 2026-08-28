@@ -1,0 +1,21 @@
+1.1 Micro-aggregation
+Micro-aggregation is a technique for de-identifying numerical data. It consists of grouping records into homogeneous sets (strata) of a minimum size k, then replacing individual values within each group with a representative value, such as the mean, median, centroid, or interval. Thus, all records within a group share the same aggregated values. The aim is to reduce the risk of re-identification while preserving the statistical properties of the dataset.
+Context of use
+Using micro-aggregation on individual numerical data (e.g., income, age) makes it possible to:
+* Largely preserving key statistical properties: Raw values are replaced with the mean of small, homogeneous groups, ensuring the global mean. However, intra-group variability is reduced (a smoothing effect), which may slightly alter variance or other distributional properties.
+* Enable the use of data for statistical analysis and predictive modelling, as essential information remains intact.
+* Ensure a good balance between confidentiality (by reducing the risk of re-identification) and data accuracy.
+It should be noted that the difference between micro-aggregation and macro-aggregation lies mainly in the level of aggregation and the purpose. Micro-aggregation involves grouping individual records into small homogeneous groups of a minimum size (k) and replacing the original values with a representative value, usually the mean or median of the group. This technique aims to reduce the risk of re-identification while preserving the fine statistical structure of individual data, as defined in ISO 20889[1]. Conversely, macro-aggregation operates at a more global level: it groups data according to grouping variables (e.g., locality or sector) and calculates aggregates for other variables, thus producing macro-data. This approach removes individual granularity. In summary, micro-aggregation partially protects confidentiality while maintaining a certain level of analytical granularity, whereas macro-aggregation consolidates data into aggregated information.
+Parameters
+
+
+Concept: Technique name
+Definition: Micro-aggregation
+Concept: K
+Definition: Parameter that sets the minimum group size.
+Concept: AGGREGATED_VARIABLES
+Definition: List of all variables that must be kept in the dataset. For each variable, the aggregation method to be applied must be specified. Multiple outputs can be defined for a single variable, such as average value, maximum value, or other statistical measures. The aggregation structure is defined with an input variable, an output variable, and an aggregation method such as SUM, MEAN, or MEDIAN.
+Concept: DISTANCE_DEFINITION
+Definition: For non-numeric variables, a distance definition can be specified in the form of a distance matrix. This matrix defines the distances between the values of the variable and is provided as a CSV file attached to the measurement plan. For each non-numeric variable, the matrix file name must be specified.
+
+

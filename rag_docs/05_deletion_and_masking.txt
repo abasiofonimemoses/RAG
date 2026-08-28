@@ -1,0 +1,200 @@
+1.1 Deletion and masking
+The deletion technique is a de-identification method that involves completely removing certain variables from a dataset to reduce the risk of re-identification. Its purpose is to eliminate direct identifiers (name, address, social security number) or quasi-identifiers (date of birth, postal code) to prevent individuals from being identified from the remaining data. This approach is classified as a "destructive" technique because it deletes information rather than transforming it. The deletion technique is particularly suitable when the deleted variables or records are not essential to the analysis [1] . However, there are several types of deletion.
+1.1.1 Vertical deletion
+Vertical deletion allows you to completely delete a variable (i.e., a column in tabular data) from a dataset.
+Context of use
+This measure aims both to comply with the principle of data minimisation provided for in the GDPR (Article 5(1)(c)) and to reduce the amount of information available in the SPE as much as possible in order to:
+* Limit the risks of re-identification.
+* Reduce the exposure of sensitive data.
+* Optimise processing performance.
+Vertical deletion must therefore be used systematically for all variables that are not useful for subsequent analysis by the Data Scientist in the Secure Processing Environment.
+To delete a variable, the requester must consider two scenarios:
+
+* Either the variable is not used in de-identification processing, in which case the requester asks the holder to delete it in order to make the data available.
+* Or the variable is used in de-identification or cross-referencing processing, in which case the applicant must explicitly specify a deletion process in the list of de-identification processes (i.e., after use in the IPE).
+Parameters
+
+Concept: Technique name
+Definition: Vertical deletion
+Concept: VARIABLE_LIST
+Definition: List of variables to be deleted.
+
+Example
+A study aims to target the population aged over 50 years, but does not need age in this context. The "AGE" variable must be considered in the Appropriate Measurement Plan for targeting, but this variable must be deleted from the target dataset. In this context, the variable will be marked as "to be used" in the "source description" section; the deletion process will then be specified in the list of processes as follows:
+Table3 : Example of vertical deletion
+
+Concept: Process ID
+Value: TRT-EXAMPLE-2_1
+Concept: Description
+Value: Deletion of unnecessary variables
+Concept: Technique Name
+Value: Vertical deletion
+Concept: VARIABLE_LIST
+Value: AGE
+
+1.1.2 Record-level sub-setting
+Record-level sub-setting consists of retaining only specific records. Records are retained according to a predefined record retention rule.
+Context of use
+Record-level sub-setting Targeting is a functional process that involves selecting a subset of individuals or items from a dataset, based on defined criteria, to apply a specific action for a particular purpose. Targeting is necessary to match the data made available to the business purpose and processing strategy. This technique allows only records that comply with a specified rule to be retained in a dataset. The goal is to:
+* Identify a relevant population for a specific purpose.
+* Optimize the effectiveness of actions by reducing the scope to what is necessary.
+
+Record-level sub-setting will therefore be used to target the elements to be displayed in the target dataset. This technique should be used to modify the geographic, temporal, or individual category scope of the target dataset in relation to that of the source datasets. It should be noted that the scope can also be modified when crossing multiple source datasets.
+The context of use of record-level sub-setting is based on:
+* A domain selection criterion such as demographic, behavioural, geographic, temporal, etc.
+* An explicit purpose, where each targeting must be justified by a legitimate and documented purpose.
+* The impact on individuals' rights, which may lead to risks of discrimination or profiling and requires a Data Protection Impact Assessment (DPIA).
+* Risks relating to otherwise protected data.
+Parameters
+
+Concept: Technique name
+Definition: Record-level subsetting
+Concept: RETENTION_RULE
+Definition: A rule that defines which records are retained in the dataset. The rule can be applied to several variables and is expressed as a Boolean formula using operators such as OR, AND, and NOT, mathematical operators such as equals, not equals, less than, less than or equal to, greater than, greater than or equal to, and approximate, as well as set operators such as IN. The supported data types include numbers, Boolean values such as True and False, and strings.
+
+Example of use
+A study wants to target the population aged older than 50 years. The variable "date of birth" must be considered in the appropriate measurement plan to carry out the targeting.
+4 : Example of targeting usage
+
+Concept: Process ID
+Value: TRT-EXAMPLE-2_2
+Concept: Description
+Value: Targeting people over 50
+Concept: Technique Name
+Value: Record-level sub-setting
+Concept: RETENTION_RULE
+Value: AGE > 50
+
+1.1.3 Horizontal deletion
+Horizontal deletion or filtering refers to the complete deletion of records (rows) from a dataset. Records are deleted according to a predefined deletion rule.
+Context of use
+Like record-level sub-setting, horizontal deletion aims to limit:
+* Limiting the volume of data to what is strictly necessary for the purpose of processing.
+* Reducing the risks associated with storing or using irrelevant data.
+* Prepare a target dataset consistent with business needs.
+This technique can also be used to delete outliers, which are, in statistics, observations that are distant from other observations in a dataset. Such data present significant risks of individualisation in a dataset.
+This technique can be used in the context of outliers known a priori in the source datasets, either because they have been detected by the data holders or because they have been identified as such during the risk analysis performed on the data to be made available.
+Parameters
+
+Concept: Technique name
+Definition: Horizontal deletion by rule
+Concept: DELETION_RULE
+Definition: A rule that defines which records are deleted from the dataset. The rule can be applied to several variables and is expressed as a Boolean formula using operators such as OR, AND, and NOT, mathematical operators such as equals, not equals, less than, less than or equal to, greater than, greater than or equal to, and approximate, as well as set operators such as IN. The supported data types include numbers, Boolean values such as True and False, and strings.
+
+Example of use
+Risk analysis has shown that the population aged over 90 years presents risks of re-identification. All data on persons over 90 years of age are deleted from the dataset. The Appropriate Measures Plan, therefore, contains the following operation:
+
+Table5 : Example of horizontal deletion
+
+Concept: Process ID
+Value: TRT-EXAMPLE-2_2
+Concept: Description
+Value: Deletion of data relating to persons over the age of 50
+Concept: Technique Name
+Value: Horizontal deletion
+Concept: DELETION_RULE
+Value: AGE > 50
+
+
+
+1.1.4 Identifier Substitution
+This technique involves replacing the values of a variable, often corresponding to a Personal Identifier (PID), with a consistent artificial identifier, known as a pseudonym. The value of the PID is replaced with its encrypted version. This technique is often referred to as pseudonymisation of personal identifiers.
+Context of use
+The de-identification of personal identifiers is mandatory when making data available in the SPE. The preferred technique is vertical deletion. However, it may be considered that these personal identifiers be processed by substitution.
+In this operation, all the variables in the dataset are retained. Only the values in the PID variables are replaced by pseudonyms.
+A replacement may be deterministic in a particular context, meaning that the same pseudonym is consistently assigned to the same PID. In the context of the DGA, only the following contexts are permitted:
+* None: no context defined, the pseudonym will always be different.
+* Dataset: the pseudonym will be the same for the same PID in the same dataset. It will be different for different datasets.
+* Project: the pseudonym will be the same for the same PID in any dataset in the project.
+
+If a target variable name is specified, the source variable is deleted, and the target variable is added. It is prohibited to keep both the source variable and the target variable in the dataset resulting from this transformation.
+Parameters
+
+Concept: Technique name
+Definition: Identifier substitution
+Concept: VARIABLE
+Definition: Variable on which the identifier substitution is to be made.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the substituted values also called pseudonyms.
+Concept: CONTEXT
+Definition: Defines how pseudonyms are generated and reused. NONE means substitution is random. DATASET means the pseudonym is consistent within the same dataset but different across datasets. PROJECT means the pseudonym is consistent across all datasets within the project.
+
+
+Example of use
+Table6 : Example of use of personal identifier substitution
+Concept: Process ID
+Value: TRT-EXAMPLE-2_4
+Concept: Description
+Value: Encryption of employee numbers S2_RESID_MAT
+Concept: Technique Name
+Value: Substitution of personal identifiers
+Concept: VARIABLE
+Value: S2_RESID_MAT
+Concept: TARGET_VARIABLE
+Value: S2_RESID_PSEU
+Concept: CONTEXT
+Value: PROJECT
+
+
+1.1.5 Masking
+The masking-based deletion technique involves replacing all or part of an variable's values with neutral characters (e.g., "***" or "XXXX") or symbols in order to render the information unreadable while preserving the structure of the values. The purpose of masking is to prevent the disclosure of sensitive or identifying information while maintaining the consistency of the format for further processing. This method is classified as a non-destructive technique because it does not delete the variable but alters its content.
+Context of use
+Masking is particularly useful in environments where data must be partially visible for operational reasons, such as displaying the last four digits of a credit card. This approach balances confidentiality and utility but must be applied with clear rules to avoid indirect re-identification risks.
+Parameters
+
+Concept: Technique name
+Definition: Substitution by masking
+Concept: VARIABLE
+Definition: Variable on which the substitution is to be performed.
+Concept: SELECTION_RULE
+Definition: Rule for selecting records to be modified. The rule can be applied to several variables in the dataset and is written in the form of a Boolean formula using operators such as OR, AND, and NOT, mathematical operators such as equals, not equals, less than, less than or equal to, greater than, greater than or equal to, and approximate, as well as set operators such as IN. The supported data types include numbers, Boolean values such as True and False, and strings. If the parameter is not specified, the subrule will be applied to all records.
+Concept: SUBSTITUTION_RULE
+Definition: Rule defining how values are substituted. For example, replacing the first five characters with XXXXX or assigning a fixed value such as an asterisk.
+
+Example of use
+Only keep the first 4 characters corresponding to the bank in the IBAN.
+7 : Example of use of masking
+
+
+Concept: Process ID
+Value: TRT-EXAMPLE-2_5
+Concept: Description
+Value: IBAN code processing
+Concept: Technique Name
+Value: Substitution by masking
+Concept: VARIABLE
+Value: IBAN
+Concept: SELECTION_RULE
+Value: None specified
+Concept: SUBSTITUTION_RULE
+Value: Keep only the first 4 characters
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

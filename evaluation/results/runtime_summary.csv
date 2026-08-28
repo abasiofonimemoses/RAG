@@ -1,0 +1,4 @@
+model,avg_model_load_time,avg_total_runtime,avg_prompt_tokens,avg_generation_tokens,avg_total_tokens,avg_prompt_tps,avg_generation_tps,avg_total_tps
+llama3.2:latest,0.86,10.637,3817.6,718.6,4536.2,11740.355,79.019,440.272
+mistral:latest,0.633,26.925,4922.7,1039.2,5961.9,5500.348,41.457,226.415
+qwen2.5:14b,0.664,43.77,3952.5,856.4,4808.9,2867.151,20.811,111.101

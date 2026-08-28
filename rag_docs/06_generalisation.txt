@@ -1,0 +1,204 @@
+1.1 Generalisation
+Generalisation is a de-identification technique that involves replacing specific values with more general or less specific values (e.g., converting continuous data to intervals, grouping detailed values into categories). This method is recognized by ISO/IEC 20889:2018[1] as a way of reducing data precision to lower the risk of re-identification. The objectives of generalisation are:
+
+* To reduce data granularity in order to protect privacy.
+* Maintain a balance between confidentiality and utility by preserving the statistical structure (distribution, proportions).
+Use cases for generalisation include:
+* Reducing granularity for confidentiality, which involves transforming precise values such as age, income, and location into categories or intervals to limit the risk of re-identification.
+* Preparation of data for statistical analysis in order to create homogeneous classes (e.g., age groups, geographic areas) to facilitate calculations and visualisations.
+* Reporting: Publishing aggregated data (e.g., by region or bracket).
+* Business segmentation, which involves grouping professions, socioeconomic categories, or areas to simplify analysis and decision-making.
+1.1.1 Absolute rounding
+Rounds a given number to the nearest inferior specified multiple.
+Context of use
+All personal or protected numerical variables.
+Parameters
+
+Concept: Technique name
+Definition: Absolute rounding
+Concept: VARIABLE
+Definition: Identifier of the variable to be transformed.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the transformed values.
+Concept: ROUNDING_INCREMENT
+Definition: Increment used in the rounding formula defined as Z equals round of x with increment m where Z equals round of x divided by m multiplied by m. In this formula, m represents the rounding increment such as 10 or 100, x represents the initial value, and Z represents the resulting rounded value.
+
+Example
+Following technics allows to round AGE to multiple of 5:
+Concept: Technique name
+Definition: Absolute rounding
+Concept: VARIABLE
+Value: AGE
+Concept: TARGET_VARIABLE
+Value: AGE_ARRONDI
+Concept: ROUNDING_INCREMENT
+Value: 5
+
+
+
+Transformation of values:
+
+Concept: Value transformation
+Definition: Mapping of initial values to transformed values based on the rounding rule
+Concept: Transformation example
+Initial value: 7 -> Transformed value: 5
+Initial value: 13 -> Transformed value: 10
+Initial value: 46 -> Transformed value: 45
+Initial value: 27 -> Transformed value: 25
+Initial value: 72 -> Transformed value: 70
+
+
+
+
+1.1.2 Relative rounding
+A generalisation technique also consists of taking into account rounding based on one hundredth or one thousandth of the maximum and minimum values.
+Context of use
+All personal or protected numerical variables.
+Parameters
+
+Concept: Technique name
+Definition: Relative rounding
+Concept: VARIABLE
+Definition: Identifier of the variable to be transformed.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the transformed values.
+Concept: ROUNDING_UNIT
+Definition: Parameter expressed as a power of 10 that defines the rounding precision. For example, rounding to the nearest hundredth corresponds to a value of 2. The transformation follows the formula Z equals round of x with parameter p where Z equals round of 10 raised to the power p multiplied by the difference between x and Vmin divided by the difference between Vmax and Vmin. In this formula, p represents the percentile parameter, x represents the initial value, Vmin represents the minimum value of the variable, Vmax represents the maximum value of the variable, and Z represents the transformed value.
+
+
+
+Example
+This example allows to round the consumption to percentage of the interval between max and min value of the consumption:
+
+Concept: Technique name
+Definition: Relative rounding
+Concept: VARIABLE
+Value: CONSOMMATION
+Concept: TARGET_VARIABLE
+Value: CONSOMMATION_ARRONDIE
+Concept: ROUNDING_UNIT
+Value: 2
+
+
+Transformation of values:
+
+Concept: Value transformation
+Definition: Mapping of initial values to transformed values based on relative rounding
+Concept: Transformation example
+Initial value: 20 -> Transformed value: 3
+Initial value: 5 -> Transformed value: 0
+Initial value: 7 -> Transformed value: 0
+Initial value: 24 -> Transformed value: 3
+Initial value: 27 -> Transformed value: 4
+Initial value: 320 -> Transformed value: 63
+Initial value: 300 -> Transformed value: 60
+Initial value: 505 -> Transformed value: 100
+
+
+1.1.3 Generalisation of Luxembourg zip codes
+Luxembourg postal codes have a fine granularity, sometimes corresponding to a single street. They are therefore generally considered to be quasi-identifiers. It is therefore advisable to generalise them:
+* To the first digit for a larger area division
+* To the first two digits of the postal code for fine granularity.
+Context of use
+Any Luxembourg postal code variable.
+
+Parameters
+
+Concept: Technique name
+Definition: Postal code generalisation
+Concept: VARIABLE
+Definition: Identifier of the variable to be transformed.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the transformed values.
+Concept: ROUNDING_UNIT
+Definition: Parameter defining the level of generalization, typically set to 1 or 2 depending on the desired granularity.
+
+
+1.1.4 Generalisation of dates/times (datetime)
+Date/time generalisation will be performed according to several levels of generalisation: years, months, days, hours, minutes, or seconds.
+Context of use
+Any date variable.
+Parameters
+
+
+Concept: Technique name
+Definition: Date generalisation
+Concept: VARIABLE
+Definition: Identifier of the variable to be transformed.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the transformed values.
+Concept: ROUNDING_UNIT
+Definition: Parameter defining the level of date generalization, such as YEAR, MONTH, DAY, HOUR, MIN, or SEC depending on the desired granularity.
+
+1.1.5 Period generalisation
+A generalisation that allows a period in the form of two dates, "From" and "To," to be transformed into a number of years, months, etc.
+Context of use
+Any pair of dates or times that define a period.
+Parameters
+
+Concept: Technique name
+Definition: Period generalisation
+Concept: FROM_VARIABLE
+Definition: Variable corresponding to the start of the period.
+Concept: TO_VARIABLE
+Definition: Variable corresponding to the end of the period.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the transformed values.
+Concept: ROUNDING_UNIT
+Definition: Parameter defining the level of period generalization, such as YEAR, MONTH, DAY, HOUR, MIN, or SEC depending on the desired granularity.
+
+1.1.6 Generalisation by mapping table
+Generalisation by mapping table is one of the generalisation techniques classified in the ISO/IEC 20889:2018 standard[1]. A value generalisation is a method in which a table defines the more general value for each value of the variable to be generalised. Generalisation by mapping table involves using a predefined table that associates each possible value with an aggregated value (e.g., correspondence of postal codes to municipalities, age groups to categories).
+Context of use
+Generalisation by mapping table is used when specific values need to be replaced by predefined categories in order to reduce data granularity and limit the risk of re-identification. This technique is particularly suitable for:
+* Sensitive categorical or numerical variables (e.g., postal codes, ages, occupations).
+* Creating consistent classes according to business or regulatory rules (e.g., grouping postal codes into geographic areas, ages into ranges).
+* Maintaining analytical consistency:	mapping tables ensure uniform and reproducible transformation.
+Potential use cases for generalisation using apping tables include:
+* Segmentation (e.g., grouping occupations into socio-professional categories).
+* Statistical analysis (e.g., transforming ages into brackets for histograms).
+
+* Regulatory reporting (e.g., grouping areas to anonymise geographic data).
+Parameters
+
+Concept: Technique name
+Definition: Generalisation by mapping table
+Concept: VARIABLE
+Definition: Variable that must be generalised.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the transformed values.
+Concept: File
+Definition: CSV file used to map the original value to the generalised value to be obtained. The file is attached to the request. The first column corresponds to the value to be generalised. The second column contains the generalised value with the finest granularity. Additional columns may define higher levels of generalisation.
+
+1.1.7 Data Bucketing
+Data Bucketing, also known as "data binning," aggregates numerical data into intervals.
+Context of use
+All personal or protected numerical variables. Data bucketing will be used to:
+* Reduce the complexity of continuous numerical data,
+* Create categories or intervals (called "bins" or "classes"),
+* Facilitate analysis or visualisation (e.g., in histograms).
+
+Parameters
+
+
+Concept: Technique name
+Definition: Data bucketing
+Concept: VARIABLE
+Definition: Variable whose values must be transformed.
+Concept: TARGET_VARIABLE
+Definition: Name of the variable that will contain the transformed values.
+Concept: METHOD
+Definition: Method used to define the buckets. FIXED_EDGES defines bins based on predefined value ranges provided in a table. FIXED_SIZE defines bins based on a specified size for each interval. FIXED_NUMBER defines a fixed number of bins where all bins have the same size and the number must be specified by the requester.
+
+
+
+
+
+
+
+
+
+
+
+
+

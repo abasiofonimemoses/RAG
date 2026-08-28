@@ -1,0 +1,476 @@
+APPLICATION FOR RE-USE OF DATA (DATA FACTORY)
+
+# 1. Information
+
+## Purpose
+
+The purpose of this procedure is to enable Applicant(s) to submit an application for access to and re-use of data to the Government Commission for Data Sovereignty (CGSD).
+
+## Processing of personal data
+
+The CGSD, acting as the data controller under Regulation (EU) 2016/679 (GDPR), processes the Applicant's personal data in order to:
+
+- Manage applications for access to and re-use of data.
+- Assess and decide whether to approve or reject an application in accordance with the applicable legislation.
+- Carry out verification and analysis of applications.
+- Produce statistical information.
+- Retain evidence relating to the application.
+
+The information is retained for thirty (30) years from the date of the CGSD's decision or, where applicable, from the end of the authorised period of access to and re-use of data.
+
+Failure to provide mandatory information may result in rejection of the application.
+
+## Data subject rights
+
+Applicants have the rights provided under Articles 12 to 22 of the GDPR, subject to the restrictions established by applicable legislation. These rights include, under certain conditions, the right to object to the processing of personal data.
+
+Applicants also have the right to lodge a complaint with the competent data protection authority.
+
+Questions relating to the processing of personal data should be directed to the CGSD Data Protection Officer (DPO).
+
+A more detailed information notice regarding the processing of personal data is available.
+
+## Applicant confirmation
+
+The Applicant must confirm that they have:
+
+☐ Read the information notice.
+
+☐ Read the detailed information notice relating to the processing of personal data.
+
+
+
+2. Contact person
+
+Only one contact person can be designated. This contact person is tasked by the Applicant(s) to gather all the necessary information from the different parties involved, including the Data Holders. The CGSD may contact the contact person directly to obtain additional information.
+
+Contact person
+
+☐ I am the contact person in charge of submitting the application for access to and re-use of data
+
+First name(s)
+
+Surname
+
+Role and function
+
+Professional email address
+
+Professional phone number
+
+Assistance from the LNDS
+
+Did you receive assistance from the LNDS when preparing your application?
+
+☐ Yes
+
+☐ No
+
+First name of your contact person at the LNDS
+
+Surname of your contact person at the LNDS
+
+Professional email address
+
+Professional phone number
+
+
+3. Applicant(s)
+
+The information below has been pre-filled with the information certified by the CGSD.
+
+## Information concerning the entity
+
+Name of the entity
+
+Identification number
+
+☐ The application is submitted jointly by multiple Applicants.
+
+If the information that has been certified by the CGSD has changed (including a change to the person(s) with signing authority), the Applicant must submit a new certification request to the CGSD containing the amended information.
+
+### Person with signing authority for the entity
+
+First name(s)
+
+Surname
+
+Position held within the entity
+
+☐ This person will not sign this application form for access to and re-use of data.
+
+### Official address
+
+Country
+
+Postcode
+
+Commune
+
+Town/city
+
+Street
+
+Street number
+
+Additional address component
+
+☐ The address could not be found in the list.
+
+## Additional Applicant
+
+Please list in this section all natural/legal persons who are expected to be involved in the access to and re-use of data, including those that will sign the request.
+
+Please note that all Applicants must have a certified business eSpace in order for your application to advance.
+
+You may enter up to 9 additional Applicants.
+
+### Type of Applicant
+
+☐ Natural person
+
+☐ Legal person governed by private law
+
+☐ Legal person governed by public law
+
+### Information about the Applicant
+
+☐ I am the Applicant
+
+First name(s)
+
+Surname
+
+Relationship with Applicant 1
+
+Professional email address
+
+Professional phone number
+
+### Official address
+
+Country
+
+Postcode
+
+Commune
+
+Town/city
+
+Street
+
+Street number
+
+Additional address component
+
+☐ The address could not be found in the list.
+
+
+4. Data Holder
+
+The CGSD (and its subcontractors) may contact the Data Holder(s) when the data is made available or for any additional information.
+
+You may enter up to 10 public sector bodies.
+
+## Information about the public sector body
+
+Official name
+
+### Official address
+
+Country
+
+Postcode
+
+Commune
+
+Town/city
+
+Street
+
+Street number
+
+Additional address component
+
+☐ The address could not be found in the list.
+
+The following information must be completed in consultation with the Data Holder.
+
+### Public sector body contact information (See Data Catalogue)
+
+First name(s)
+
+Surname
+
+Professional email address
+
+Professional phone number
+
+
+
+
+5. Description of the context of access to and re-use of data
+
+## Context
+
+Description of the context of your application for access to and re-use of data
+
+Objectives of the access to and re-use of data
+
+Select the box(es) corresponding to the purpose(s) pursued by the Applicant(s):
+
+☐ Statistical analysis
+
+☐ Education, training or teaching activities (including vocational and higher education)
+
+☐ Scientific research
+
+☐ Historical research
+
+☐ Assessment of Luxembourgish and European public policies
+
+Detailed description of the purpose(s) you have selected above.
+
+Justification of the proportionality of the application.
+
+## 6. Description of data categories
+
+A detailed description of the data requested must be provided and attached to the procedure. The template is an integral part of this application.
+
+### General information about the data requested
+
+Does the application concern special categories of personal data pursuant to Article 9 of Regulation (EU) 2016/679 (GDPR)?
+
+☐ Yes
+
+☐ No
+
+Would you like to request the integration of data that does not originate from a Luxembourg public sector body?
+
+☐ Yes
+
+☐ No
+
+In which format do you want to access the data in the secure processing environment?
+
+☐ In a pseudonymised format
+
+☐ In an anonymised format
+
+Detailed description of the necessity and proportionality of the data requested.
+
+The Applicant(s) confirm(s) that they have provided comprehensive information on all data covered by the application in the "Data description" table attached to the application.
+
+The Applicant(s) confirm(s) that they hold all necessary rights to use the data in the context of access to and re-use of data and, where applicable, that any envisaged processing of personal data complies with the requirements of Regulation (EU) 2016/679 (GDPR).
+
+The data requested is protected pursuant to Article 3(1) of Regulation (EU) 2022/868 (DGA) for the following reasons:
+
+
+
+6. Description of data categories
+
+A detailed description of the data requested must be provided and attached to the procedure. The template is an integral part of this application.
+
+## General information about the data requested
+
+Does the application concern special categories of personal data pursuant to Article 9 of Regulation (EU) 2016/679 (GDPR)?
+
+☐ Yes
+
+☐ No
+
+Would you like to request the integration of data that does not originate from a Luxembourg public sector body?
+
+☐ Yes
+
+☐ No
+
+In which format do you want to access the data in the secure processing environment?
+
+☐ In a pseudonymised format
+
+☐ In an anonymised format
+
+Detailed description of the necessity and proportionality of the data requested.
+
+The Applicant(s) confirm(s) that they have provided comprehensive information on all data covered by the application in the "Data description" table attached to the application.
+
+The Applicant(s) confirm(s) that they hold all necessary rights to use the data in the context of access to and re-use of data and, where applicable, that any envisaged processing of personal data complies with the requirements of Regulation (EU) 2016/679 (GDPR).
+
+The data requested is protected pursuant to Article 3(1) of Regulation (EU) 2022/868 (DGA) for the following reasons:
+
+- the protection of personal data
+
+- the protection of intellectual property rights of third parties
+
+- commercial confidentiality, including business, professional and company secrets
+
+- statistical confidentiality
+
+
+
+
+7. Lawfulness
+
+## Lawfulness of the access and re-use
+
+The legal basis(es) of Article 6 of Regulation (EU) 2016/679 (GDPR) justifying the processing of personal data.
+
+☐ Consent of the data subject (Art. 6.1, a) of the GDPR)
+
+☐ Performance of a contract concluded with the data subject (Art. 6.1, b) of the GDPR)
+
+☐ Compliance with a legal obligation to which the Applicant(s) is(are) subject (Art. 6.1, c) of the GDPR)
+
+☐ The vital interests of the data subject or of another natural person (Art. 6.1, d) of the GDPR)
+
+☐ The performance of a task carried out in the public interest by the Applicant(s) (Art. 6.1, e) of the GDPR)
+
+☐ The legitimate interests pursued by the Applicant(s) or a third party (Art. 6.1, f) of the GDPR)
+
+The legal basis(es) in Article 9 of Regulation (EU) 2016/679 (GDPR) justifying the processing of special categories of personal data.
+
+☐ The explicit consent of the data subject (Art. 9.2, a) of the GDPR)
+
+☐ Carrying out the obligations and exercising the specific rights of the Applicant(s) in the field of employment and social security and social protection law (Art. 9.2, b) of the GDPR)
+
+☐ Protection of the vital interests of the data subject or of another natural person where the data subject is physically or legally incapable of giving consent (Art. 9.2, c) of the GDPR)
+
+☐ Processing is carried out in the course of its legitimate activities with appropriate safeguards by a foundation, association or any other not-for-profit body with a political, philosophical, religious or trade union aim (Art. 9.2, d) of the GDPR)
+
+☐ Processing relates to personal data which are manifestly made public by the data subject (Art. 9.2, e) of the GDPR)
+
+☐ The establishment, exercise or defence of legal claims (Art. 9.2, f) of the GDPR)
+
+☐ Reasons of substantial public interest (Art. 9.2, g) of the GDPR)
+
+☐ Preventive or occupational medicine, for the assessment of the working capacity of the employee, medical diagnosis, the provision of health or social care or treatment or the management of health or social care systems (Art. 9.2, h) of the GDPR)
+
+☐ Reasons of public interest in the area of public health (Art. 9.2, i) of the GDPR)
+
+☐ Archiving purposes in the public interest, scientific or historical research purposes or statistical purposes (Art. 9.2, j) of the GDPR)
+
+
+
+
+8. Appropriate Measures
+
+The template of the Appropriate Measures Plan is available.
+
+## Appropriate Measures Plan
+
+The Appropriate Measures Plan attached to this application sets out in detail the appropriate measures that are intended to ensure compliance with the requirements regarding anonymisation, pseudonymisation and aggregation of the data, namely with regard to:
+
+- the technical and operational measures to prevent any re-identification of data subjects.
+
+- the technical and organisational measures necessary to prevent the misuse or unauthorised use of data and to protect the rights and interests of the Data Holder(s) and the data subjects.
+
+- the appropriate technical and organisational measures to ensure a level of security appropriate to the risk.
+
+☐ By checking this box, the Applicant(s) declare(s) that the information set out above is included in the Appropriate Measures Plan and acknowledge(s) and accept(s) that the CGSD may impose all measures necessary to safeguard the protected rights and interests (without limitation), the protection of personal data, intellectual property rights, commercial confidentiality, including business, professional and company secrets, statistical confidentiality, rights of third parties, data confidentiality and the proper operation of the secure processing environment.
+
+
+
+
+
+9. Data use and retention periods
+
+## Indication of the data use and retention periods
+
+Duration (in days) of the use of the secure processing environment
+
+Should the data be archived after having been processed in the secure processing environment?
+
+☐ Yes
+
+☐ No
+
+Clear identification of items to be archived, with supporting reasons for the request
+
+Duration (in days) of retention period in the archiving system
+
+Justification that the periods set out above are necessary.
+
+
+
+
+10. Data users
+
+These are the natural persons who would have access to the secure processing environment.
+
+You can include up to 10.
+
+The User list must be provided in a table and attached to this procedure. The template is available.
+
+### Users
+
+Maximum number of users
+
+
+
+11. Rights and freedoms
+
+## Impact analysis and information notice
+
+The data protection impact assessment, containing all the information required by Article 35 of Regulation (EU) 2016/679 (GDPR), is attached to the application.
+
+The information notice, which, in line with the principle of transparency as per Articles 12 to 14 of Regulation (EU) 2016/679 (GDPR), will be published with the CGSD authorisation, is attached to the application.
+
+
+
+12. Secure processing environment
+
+The different standard technological solutions available in the secure processing environment can be viewed.
+
+## Technological solution
+
+Select the technological solution to be requested.
+
+Type of result envisaged.
+
+## Addition by the Applicant(s) of technological solutions/features in the secure processing environment
+
+☐ We wish to use one or more technological solution(s) not included in the previous list.
+
+Name(s) of the technological solution(s).
+
+Description of the envisaged technological solution(s).
+
+
+
+13. Signatures
+
+## Signing the application for access to and re-use of data
+
+The undersigned hereby confirm(s) having read the information notice relating to the processing of personal data by the CGSD.
+
+The undersigned confirm(s) having read the general terms and conditions and accept(s) them without reservation or limitation.
+
+The undersigned, acting in the name and on behalf of the Applicant(s) identified, confirm(s) that the information contained in this application and the accompanying documents is correct.
+
+The undersigned, acting in the name and on behalf of the Applicant(s) identified, undertake(s) not to amend or replace any documents attached to the application following the signature by the Data Holder(s).
+
+The undersigned, acting on behalf of the Data Holder(s) identified, confirm(s) that they are duly authorised to sign on behalf of the Data Holder(s) and to legally bind them for the purposes of this application.
+
+The undersigned, acting on behalf of the Data Holder(s) identified, confirm(s) that they have read all the supporting documents attached to the application before signing it.
+
+## Signature
+
+Name of the entity
+
+First name(s) of the signatory
+
+Surname of the signatory
+
+Signature
+
+## Additional signatures
+
+Name of the entity
+
+First name(s) of the signatory
+
+Surname of the signatory
+
+Signature
+

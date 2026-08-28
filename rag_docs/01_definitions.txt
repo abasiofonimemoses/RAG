@@ -1,0 +1,17 @@
+Concept: Anonymisation
+Definition: The process of making personal data anonymous so that the data subject is not or is no longer identified or identifiable, considering all means reasonably likely to be used to identify the person directly or indirectly.
+Concept: Sensitive variable
+Definition: Variables that reveal intimate or legally protected information such as health, religion, or political opinions.
+Concept: De-identification
+Definition: The process of reducing or removing the ability to identify an individual in a dataset.
+Concept: Personal data
+Definition: Any information relating to an identified or identifiable person, including examples such as name, address, or online identifier.
+Concept: Sensitive data
+Definition: A subcategory of personal data that contains sensitive variables.
+Concept: Direct personal identifiers
+Definition: Variables that directly identify a person, such as name, social security number, or email address.
+Concept: Pseudonymisation
+Definition: The processing of personal data in such a way that it can no longer be attributed to a specific data subject without additional information, provided that the additional information is kept separately and protected through technical and organizational measures.
+Concept: Quasi-identifiers
+Definition: Variables that, on their own, are not sufficient to identify a person but can do so when combined with other variables or external data sources, such as age, postal code, or occupation.
+

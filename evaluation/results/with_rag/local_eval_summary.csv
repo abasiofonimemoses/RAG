@@ -1,0 +1,5 @@
+Metric,Average Score
+Faithfulness,2.35
+Answer Relevancy,2.47
+Hallucination Control,2.45
+LLM Judge,2.47

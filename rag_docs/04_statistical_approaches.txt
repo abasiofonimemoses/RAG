@@ -1,0 +1,95 @@
+1.1 Statistical approaches
+1.1.1 Stratified random sampling
+Stratified sampling is a method of sampling from a population. This technique involves selecting data at random while ensuring a homogeneous distribution according to specific variables. Unlike the generation of synthetic data, the data obtained remains real. The objective is to comply with the criteria defined by the requester while ensuring that the different strata are representative.
+       Context of use
+For example, a requester may wish to carry out sampling comprising X individuals per age group and socio-professional category. To do this, they must:
+* Identify the variables to be taken into account (e.g., age group, socio-professional category).
+* Define the desired number of individuals in each sample (X individuals).
+The requester may also indicate that they wish to obtain the maximum possible number of records per sample. In this case, the system will analyse the data distribution and select the smallest number available from the combinations of values.
+It is important to note that this technique may fail if the initial conditions are not met (e.g., if an age group or occupational category contains fewer than X individuals). In this case, it is necessary to define a strategy to manage these situations:
+* Keep the value with a reduced number of individuals.
+* Remove the value from the sample.
+* Stop processing.
+Parameters
+
+Concept: Technique name
+Definition: Stratified random sampling
+Concept: VARIABLE_LIST
+Definition: List of variables that must be taken into account for sampling.
+Concept: STRATEGY
+Definition: One of the following values can be used. COMPUTE_MAX means selecting the largest possible number of individuals. KEEP_UNSATISFACTORY means keeping unsatisfactory values. REMOVE_UNSATISFACTORY means removing unsatisfactory values. STOP_PROCESS means stopping processing in case of failure.
+Concept: COHORTE_COUNT
+Definition: The number of individuals per sample. This parameter is not taken into account in a strategy based on the largest possible number of individuals per sample.
+
+Example of use
+To obtain a dataset comprising 1,000 individuals per age group and socio-professional category, insert and adapt the following operation:
+
+Table1 : Example of using stratified random sampling
+
+Concept: Process ID
+Value: TRT-EXAMPLE-1_1
+Concept: Description
+Value: Sampling by age group and socio-professional category
+Concept: Technique Name
+Value: Stratified random sampling
+Concept: VARIABLE_LIST
+Value: AGE, OCCUPATION
+Concept: STRATEGY
+Value: STOP_PROCESS
+Concept: COHORT_COUNT
+Value: 1000
+
+
+
+1.1.2 Macro-aggregation of records
+Macro-aggregation groups records of a dataset together based on the values of one or more fields. This technique aims to reduce the granularity of data in a dataset to limit the risk of re-identification while preserving its statistical utility.
+In the context of de-identification practices, two aggregation methods are distinguished in the ISO/IEC 20889:2018 standard :
+* Macro-aggregation, described in this section, operates at a more global level by grouping data according to grouping variables and calculating aggregates for other variables, thus producing macro-data suitable for reports or consolidated analysis.
+* Micro-aggregation (Section2.4 ), which consists of grouping records into small homogeneous sets and replacing individual values with a representative value (mean, median, etc.) in order to preserve the statistical structure while masking the exact data.
+The dataset resulting from macro-aggregation contains two types of variables:
+* Variables whose values allow records to be grouped together (e.g., locality, sector).
+* Aggregated variables (mean, sum, etc.) for the same set of grouped variable values.
+
+       Context of use
+The aggregated data (macro level) resulting from macro-aggregation is often used for reports or overall analyses. Example: calculating the average age by locality or the total income per municipality.
+The objective of macro-aggregation is to reduce the granularity of the data by moving from an individual level to an aggregated level (e.g., by region or category).
+In this operation, in the resulting dataset:
+
+* The grouping variables will be preserved.
+* The transformation applied to the aggregated variables will be detailed in the processing description.
+* Other variables will not be retained in the resulting dataset.
+Parameters
+
+Concept: Technique name
+Definition: Macro-aggregation
+Concept: AGGREGATION_VARIABLES
+Definition: List of variables on which aggregation is to be performed. These variables will be present in the resulting dataset.
+Concept: RETAINED_VARIABLES
+Definition: List of all variables that must be retained in the dataset in addition to the aggregation variables, with the aggregation method specified for each variable.
+Concept: AGGREGATION_OUTPUTS
+Definition: For each variable to be aggregated, multiple outputs can be defined such as average value, maximum value, and other statistical measures.
+Concept: AGGREGATED_VARIABLES_STRUCTURE
+Definition: The aggregated variables are defined using a structure with input variable identifier, output variable identifier, and aggregation method.
+Concept: AGGREGATION_METHODS
+Definition: Supported aggregation methods include SUM, MEAN, MAX, MEDIAN, MIN, MODE, PERCENTILE, STANDARD_DEVIATION, and COUNT.
+
+
+Example of use
+For a dataset containing people's ages by locality, where we want to obtain an aggregation of ages across localities, the grouping variable will be locality, and the aggregated variable will be age. We can
+
+specify several aggregation methods for a variable (for example, mean, minimum, and maximum). The Appropriate Measures Plan will then contain the following description:
+Table2 : Example of macro-aggregation usage
+
+Concept: Process ID
+Value: TRT-EXAMPLE-1_2
+Concept: Description
+Value: Aggregation of age by locality
+Concept: Technique Name
+Value: Macro-aggregation
+Concept: AGGREGATION_VARIABLES
+Value: LOCALITY
+Concept: AGGREGATED_VARIABLES
+Definition: The aggregation is performed on the variable AGE to produce multiple outputs. MEAN_AGE is calculated using the MEAN method. MAX_AGE is calculated using the MAX method. AGE_MIN is calculated using the MIN method
+
+
+
